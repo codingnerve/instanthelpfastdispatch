@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sign: var(--font-bevan), Rockwell, Georgia, serif;
+  --font-body: var(--font-overpass), "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f7f8fb;
+  --color-cloud: #e8edf5;
+  --color-navy: #001a46;
+  --color-navy-deep: #000f2b;
+  --color-mist: #cbd8ea;
+  --color-ink: #0b1526;
+  --color-soft: #46536a;
+  --color-orange: #ff6600;
+  --color-orange-deep: #b84700;
+  --color-danger: #b3121d;
+}
+
+@layer base {
+  html {
+    background: var(--color-navy-deep);
+    scroll-padding-top: 9rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sign);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-white);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Coach lines: the double pinstripe painted around a van's panels. */
+@utility coachline {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+    border-style: solid;
+    corner-shape: scoop;
+  }
+  &::before {
+    inset: 10px;
+    border-width: 2px;
+    border-radius: 18px;
+  }
+  &::after {
+    inset: 16px;
+    border-width: 1px;
+    border-radius: 16px;
+  }
+}
+
+/* Signwriter's drop shade. */
+@utility dropshade {
+  text-shadow:
+    1px 1px 0 var(--color-navy-deep),
+    2px 2px 0 var(--color-navy-deep),
+    3px 3px 0 var(--color-navy-deep),
+    4px 4px 0 var(--color-navy-deep);
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility textlink {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary .mark {
+  transition: rotate 180ms ease-out;
+}
+.faq details[open] .mark {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
