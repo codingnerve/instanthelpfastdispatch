@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { homeServices, roadServices, type Service } from "@/lib/services";
-import { SITE_NAME } from "@/lib/site";
+import { EMAIL, SITE_NAME } from "@/lib/site";
 
 const link = "inline-block py-1 hover:underline underline-offset-4 decoration-2";
 
@@ -51,7 +51,12 @@ export function Footer() {
             </div>
           </nav>
         </div>
-        <p className="mt-8 border-t border-mist/25 pt-5 text-base">© 2026 InstantHelpFastDispatch.com</p>
+        <div className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-mist/25 pt-5 text-base">
+          <p>© 2026 InstantHelpFastDispatch.com</p>
+          <a href={`mailto:${EMAIL}`} className={`${link} wrap-anywhere`}>
+            {EMAIL}
+          </a>
+        </div>
       </div>
     </footer>
   );

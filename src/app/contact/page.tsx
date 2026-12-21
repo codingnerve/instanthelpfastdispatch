@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CallbackSection } from "@/components/callback-section";
-import { GAS_EMERGENCY, PHONE_DISPLAY, telHref } from "@/lib/site";
+import { EMAIL, GAS_EMERGENCY, PHONE_DISPLAY, telHref } from "@/lib/site";
 import duskStreet from "@/photos/dusk-street.jpg";
 
 export const metadata: Metadata = {
@@ -43,6 +43,12 @@ export default function Contact() {
           {tel && (
             <p className="mt-5 max-w-[46ch] text-xl">Open 24 hours a day, including weekends and bank holidays.</p>
           )}
+          <p className="mt-3 text-lg">
+            Not urgent? Email us at
+            <a href={`mailto:${EMAIL}`} className="block font-bold wrap-anywhere underline decoration-2 underline-offset-4">
+              {EMAIL}
+            </a>
+          </p>
         </div>
       </section>
 

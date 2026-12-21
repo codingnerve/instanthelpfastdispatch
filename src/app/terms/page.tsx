@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Terms", description: "What we do, what we don’t, and who you have a contract with." };
 
@@ -34,7 +35,7 @@ export default function Terms() {
         {
           title: "If something goes wrong",
           body: [
-            "Speak to the provider first about the work itself. If your complaint is about us, contact [email address].",
+            `Speak to the provider first about the work itself. If your complaint is about us, contact ${EMAIL}.`,
             "Nothing in these terms limits rights you have by law. [Liability wording to be added by your legal adviser.]",
           ],
         },

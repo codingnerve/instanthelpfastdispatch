@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { EMAIL } from "@/lib/site";
+
 type Props = { title: string; intro: string; sections: { title: string; body: string[] }[] };
 
 export function LegalPage({ title, intro, sections }: Props) {
@@ -14,7 +17,16 @@ export function LegalPage({ title, intro, sections }: Props) {
           <h2 className="text-2xl text-navy">{section.title}</h2>
           {section.body.map((text) => (
             <p key={text} className="mt-4">
-              {text}
+              {text.split(EMAIL).map((part, i) => (
+                <Fragment key={i}>
+                  {i > 0 && (
+                    <a href={`mailto:${EMAIL}`} className="textlink font-bold wrap-anywhere">
+                      {EMAIL}
+                    </a>
+                  )}
+                  {part}
+                </Fragment>
+              ))}
             </p>
           ))}
         </section>

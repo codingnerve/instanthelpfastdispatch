@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Privacy", description: "What we collect, why, and who we share it with." };
 
@@ -11,7 +12,7 @@ export default function Privacy() {
       sections={[
         {
           title: "Who is responsible for your information",
-          body: ["[Registered company name, company number and address] runs InstantHelpFastDispatch.com. Contact us about privacy at [email address]."],
+          body: [`[Registered company name, company number and address] runs InstantHelpFastDispatch.com. Contact us about privacy at ${EMAIL}.`],
         },
         {
           title: "What we collect",
