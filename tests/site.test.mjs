@@ -11,6 +11,7 @@ test("a placeholder number never becomes a dial link", () => {
 test("a real number becomes a dial link without spaces", () => {
   assert.equal(telHref("0800 111 999"), "tel:0800111999");
   assert.equal(telHref("0800 123 4567"), "tel:08001234567");
+  assert.equal(telHref("+1 877 438 1442"), "tel:+18774381442");
 });
 
 const good = { service: "plumbing", postcode: "S7 1AA", phone: "07700 900123" };
