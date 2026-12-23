@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bevan, Overpass } from "next/font/google";
+import Script from "next/script";
 import { CallBar } from "@/components/call-bar";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -29,6 +30,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <CallBar />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-KPLBWZM5" strategy="afterInteractive" />
       </body>
     </html>
   );
