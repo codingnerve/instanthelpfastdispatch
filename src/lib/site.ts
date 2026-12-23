@@ -5,7 +5,7 @@ export const SITE_URL = "https://instanthelpfastdispatch.com";
 export const PHONE_DISPLAY = "+1 877 438 1442";
 
 /** Where people can write to us. */
-export const EMAIL = "help@instanthelpfastdispatch.com";
+export const EMAIL = "support@instanthelpfastdispatch.com";
 
 /** National Gas Emergency Service. */
 export const GAS_EMERGENCY = "0800 111 999";
