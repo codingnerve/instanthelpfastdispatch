@@ -44,6 +44,7 @@ export function Footer() {
                 <li><Link href="/how-it-works" className={link}>How it works</Link></li>
                 <li><Link href="/costs" className={link}>What it costs</Link></li>
                 <li><Link href="/advice" className={link}>Emergency advice</Link></li>
+                <li><Link href="/dine-in" className={link}>Dine-in deals</Link></li>
                 <li><Link href="/contact" className={link}>Contact</Link></li>
                 <li><Link href="/privacy" className={link}>Privacy</Link></li>
                 <li><Link href="/terms" className={link}>Terms</Link></li>

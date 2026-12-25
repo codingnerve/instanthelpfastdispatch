@@ -27,10 +27,13 @@ export function Header() {
           <Link href="/costs" className={`${link} max-md:hidden`}>
             Costs
           </Link>
+          <Link href="/dine-in" className={link}>
+            Dine in
+          </Link>
           <Link href="/advice" className={`${link} max-[22rem]:hidden`}>
             Advice
           </Link>
-          <Link href="/contact" className={link}>
+          <Link href="/contact" className={`${link} max-[28rem]:hidden`}>
             Contact
           </Link>
           <CallButton className="max-md:hidden!" />
